@@ -17,14 +17,15 @@ export function usePublishedWorksFeed() {
     if (!isSupabaseConfigured) {
       setWorks([]);
       setLoading(false);
+      setError(null);
       return;
     }
+
     setLoading(true);
     setError(null);
     void fetchPublishedWorksForBeranda()
       .then((list) => {
         setWorks(list);
-        // Warm first work's BGM preset/URL lightly in background if available
         if (list[0]) {
           audioManager.preloadChapterBgm({
             bgm: list[0].firstChapterBgm ?? list[0].defaultBgm,
@@ -60,7 +61,9 @@ export function usePublishedWorksFeed() {
 export function usePublishedWorkReader(slug?: string) {
   const [work, setWork] = useState<PublishedWork | null>(null);
   const [chapters, setChapters] = useState<PublishedReaderChapter[]>([]);
-  const [loading, setLoading] = useState<boolean>(Boolean(slug && isSupabaseConfigured));
+  const [loading, setLoading] = useState<boolean>(
+    Boolean(slug && isSupabaseConfigured),
+  );
   const [notFound, setNotFound] = useState<boolean>(false);
 
   useEffect(() => {
@@ -68,7 +71,7 @@ export function usePublishedWorkReader(slug?: string) {
       setWork(null);
       setChapters([]);
       setLoading(false);
-      setNotFound(!slug);
+      setNotFound(Boolean(slug));
       return undefined;
     }
 

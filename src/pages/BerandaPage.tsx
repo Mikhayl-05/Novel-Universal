@@ -233,10 +233,10 @@ export function BerandaPage() {
         {!isSupabaseConfigured ? (
           <div className="beranda-state-card">
             <span className="beranda-state-ornament">✦</span>
-            <h2>Rak Karya Sedang Disiapkan</h2>
+            <h2>Layanan Penerbitan Belum Terhubung</h2>
             <p>
-              Pustaka digital ini belum terhubung ke database penerbitan. Silakan
-              kunjungi kembali nanti saat koleksi karya sudah tersedia.
+              Konfigurasi Supabase belum tersedia di lingkungan ini. Karya yang
+              sudah dipublikasikan akan muncul di sini setelah koneksi aktif.
             </p>
           </div>
         ) : loading ? (
@@ -265,8 +265,8 @@ export function BerandaPage() {
             <span className="beranda-state-ornament">✦</span>
             <h2>Rak Karya Masih Kosong</h2>
             <p>
-              Belum ada Novel, Cerpen, atau Notes yang dipublikasikan saat ini.
-              Kembali lagi nanti untuk membaca karya terbaru.
+              Belum ada Novel, Cerpen, atau Notes yang dipublikasikan ke beranda
+              saat ini.
             </p>
           </div>
         ) : filteredWorks.length === 0 ? (
@@ -302,11 +302,6 @@ export function BerandaPage() {
                       : 'Belum ada bab publik';
 
               const dateLabel = formatUpdatedDate(work.updatedAt);
-              const metaSegments = [
-                WORK_TYPE_LABELS[work.workType],
-                countText,
-                dateLabel,
-              ].filter(Boolean);
 
               return (
                 <Link
@@ -323,7 +318,15 @@ export function BerandaPage() {
 
                   <div className="beranda-card-body">
                     <div className="beranda-card-meta tabular-nums">
-                      {metaSegments.join(' · ')}
+                      <span>{WORK_TYPE_LABELS[work.workType]}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{countText}</span>
+                      {dateLabel && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{dateLabel}</span>
+                        </>
+                      )}
                     </div>
                     <h2 className="beranda-card-title">{work.title}</h2>
                     {work.subtitle && (
@@ -335,11 +338,15 @@ export function BerandaPage() {
 
                     <div className="beranda-card-footer">
                       <span className="beranda-card-author">
-                        {work.authorName ? `Oleh ${work.authorName}` : 'Karya Original'}
+                        {work.authorName
+                          ? `Oleh ${work.authorName}`
+                          : 'Karya Original'}
                       </span>
                       <span className="beranda-card-cta">
                         <span>
-                          {work.workType === 'notes' ? 'Buka Catatan' : 'Baca Sekarang'}
+                          {work.workType === 'notes'
+                            ? 'Buka Catatan'
+                            : 'Baca Sekarang'}
                         </span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </span>

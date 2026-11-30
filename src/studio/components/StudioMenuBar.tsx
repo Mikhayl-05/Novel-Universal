@@ -21,6 +21,7 @@ interface StudioMenuBarProps {
   onNewChapter: () => void;
   onDuplicateChapter: () => void;
   onOpenNewNovel: () => void;
+  onOpenImportHtml?: () => void;
   onOpenWorkSettings: () => void;
   onOpenPublishModal: () => void;
   onToggleTheme: () => void;
@@ -52,6 +53,7 @@ export function StudioMenuBar({
   onNewChapter,
   onDuplicateChapter,
   onOpenNewNovel,
+  onOpenImportHtml,
   onOpenWorkSettings,
   onOpenPublishModal,
   onToggleTheme,
@@ -290,6 +292,15 @@ export function StudioMenuBar({
               >
                 <span>Buat Karya Baru (Novel / Cerpen / Notes)…</span>
               </button>
+              {onOpenImportHtml && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => run(onOpenImportHtml)}
+                >
+                  <span>Impor Novel / Bab dari File HTML…</span>
+                </button>
+              )}
               <button
                 type="button"
                 role="menuitem"

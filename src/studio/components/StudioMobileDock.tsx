@@ -38,6 +38,7 @@ import {
   Type,
   Underline,
   Undo2,
+  Upload,
   UploadCloud,
   Volume2,
   X,
@@ -417,6 +418,7 @@ export function StudioMobileMoreSheet({
   onPreview,
   onFindReplace,
   onRefreshFromServer,
+  onOpenImportHtml,
   onOpenWorkSettings,
   onOpenWordCount,
   onOpenShortcuts,
@@ -433,6 +435,7 @@ export function StudioMobileMoreSheet({
   onPreview: () => void;
   onFindReplace: () => void;
   onRefreshFromServer: () => void;
+  onOpenImportHtml: () => void;
   onOpenWorkSettings: () => void;
   onOpenWordCount: () => void;
   onOpenShortcuts: () => void;
@@ -490,6 +493,15 @@ export function StudioMobileMoreSheet({
           >
             <Search size={17} />
             <span>Cari &amp; Ganti dalam Bab</span>
+          </button>
+
+          <button
+            type="button"
+            className="studio-mobile-more-btn"
+            onClick={() => act(onOpenImportHtml)}
+          >
+            <Upload size={17} />
+            <span>Impor Novel / Bab dari File HTML…</span>
           </button>
 
           <button

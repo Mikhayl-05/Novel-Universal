@@ -546,39 +546,73 @@ export async function fetchChapterById(chapterId: string): Promise<StudioChapter
   return mapChapterRow(data as DbChapterRow);
 }
 
+function toDbChapterInsertRow(chapter: StudioChapter) {
+  return {
+    id: chapter.id,
+    novel_id: chapter.novelId,
+    legacy_id: chapter.legacyId,
+    legacy_index: chapter.legacyIndex,
+    sort_order: chapter.sortOrder,
+    num: chapter.num,
+    title: chapter.title,
+    setting: chapter.setting,
+    feeling: chapter.feeling || null,
+    is_prologue: chapter.isPrologue,
+    is_ending: chapter.isEnding,
+    status: chapter.status,
+    draft_doc: chapter.draftDoc,
+    draft_html: chapter.draftHtml,
+    draft_bgm: chapter.draftBgm,
+    draft_bgm_url: chapter.draftBgmUrl,
+    draft_bgm_volume: chapter.draftBgmVolume,
+    draft_bgm_loop: chapter.draftBgmLoop,
+    draft_effect: chapter.draftEffect,
+    draft_vfx_trigger: chapter.draftVfxTrigger,
+    draft_vfx_duration_ms: chapter.draftVfxDurationMs,
+    draft_metadata: chapter.draftMetadata,
+    draft_version: chapter.draftVersion,
+  };
+}
+
 export async function insertChapter(chapter: StudioChapter): Promise<StudioChapter> {
   const supabase = requireSupabaseClient();
   const { data, error } = await supabase
     .from('chapters')
-    .insert({
-      id: chapter.id,
-      novel_id: chapter.novelId,
-      legacy_id: chapter.legacyId,
-      legacy_index: chapter.legacyIndex,
-      sort_order: chapter.sortOrder,
-      num: chapter.num,
-      title: chapter.title,
-      setting: chapter.setting,
-      feeling: chapter.feeling || null,
-      is_prologue: chapter.isPrologue,
-      is_ending: chapter.isEnding,
-      status: chapter.status,
-      draft_doc: chapter.draftDoc,
-      draft_html: chapter.draftHtml,
-      draft_bgm: chapter.draftBgm,
-      draft_bgm_url: chapter.draftBgmUrl,
-      draft_bgm_volume: chapter.draftBgmVolume,
-      draft_bgm_loop: chapter.draftBgmLoop,
-      draft_effect: chapter.draftEffect,
-      draft_vfx_trigger: chapter.draftVfxTrigger,
-      draft_vfx_duration_ms: chapter.draftVfxDurationMs,
-      draft_metadata: chapter.draftMetadata,
-      draft_version: chapter.draftVersion,
-    })
+    .insert(toDbChapterInsertRow(chapter))
     .select('*')
     .single();
   if (error || !data) throw new Error(error?.message || 'Gagal menyimpan bab baru.');
   return mapChapterRow(data as DbChapterRow);
+}
+
+export async function insertChaptersBatch(
+  chapters: StudioChapter[],
+  onProgress?: (savedCount: number, totalCount: number) => void,
+  chunkSize = 25,
+): Promise<StudioChapter[]> {
+  if (chapters.length === 0) return [];
+  const supabase = requireSupabaseClient();
+  const saved: StudioChapter[] = [];
+
+  for (let i = 0; i < chapters.length; i += chunkSize) {
+    const chunk = chapters.slice(i, i + chunkSize);
+    const { data, error } = await supabase
+      .from('chapters')
+      .insert(chunk.map(toDbChapterInsertRow))
+      .select('*');
+
+    if (error || !data) {
+      throw new Error(error?.message || 'Gagal menyimpan bab impor ke Supabase.');
+    }
+
+    const mapped = (data as DbChapterRow[])
+      .map(mapChapterRow)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+    saved.push(...mapped);
+    onProgress?.(saved.length, chapters.length);
+  }
+
+  return saved.sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function deleteChapterById(chapterId: string): Promise<void> {

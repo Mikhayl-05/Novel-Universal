@@ -32,6 +32,10 @@ import {
   serializeTiptapDocToReaderHtml,
   validateChapterForPublish,
 } from '../src/studio/utils/novelContentCodec';
+import {
+  parseNovelHtmlFile,
+  sanitizeImportedChapterHtml,
+} from '../src/utils/htmlNovelImporter';
 
 test('custom novel studio blocks round-trip cleanly between HTML and Tiptap JSONB', () => {
   const doc: TiptapDocJson = {
@@ -645,4 +649,96 @@ test('writingStats computes hub totals, active projects, daily targets, and toda
   assert.equal(afterDeletion.wordsToday, 0);
 });
 
+test('parseNovelHtmlFile parses standalone reader HTML with const allChapters = [...] safely without eval', () => {
+  const sampleHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>Selamanya Itu Lama Banget — Reader</title>
+  <meta name="description" content="Kisah tentang dua orang dan waktu.">
+</head>
+<body>
+  <div class="cover-title">Selamanya Itu Lama Banget</div>
+  <div class="cover-author">Mikhayl</div>
+  <script>
+    // Kumpulan bab novel
+    const allChapters = [
+      {
+        num: "Prolog — Bab A",
+        title: "Sebelum Semua Dimulai",
+        setting: "Kafe Sudut Kota",
+        feeling: "Hangat",
+        isPrologue: true,
+        bgm: "robbers",
+        effect: "pasir_jambu",
+        content: \`
+          <p>Hujan turun sore itu.</p>
+          <p class="inner-thought">Aku tidak menyangka dia datang.</p>
+          <div class="letter-box"><p>Untuk kamu di masa depan.</p></div>
+          <script>alert('xss')<\/script>
+        \`
+      },
+      {
+        num: "Bab I",
+        title: "Langit Oranye",
+        setting: "Stasiun",
+        bgm: "kota",
+        effect: "none",
+        isEnding: true,
+        content: \`<div class="ending-chapter-wrapper"><p onclick="evil()">Selesai.</p><a href="javascript:alert(1)">Link</a></div>\`,
+      },
+    ];
+  </script>
+</body>
+</html>`;
 
+  const parsed = parseNovelHtmlFile(sampleHtml, 'novelku.html');
+  assert.equal(parsed.title, 'Selamanya Itu Lama Banget');
+  assert.equal(parsed.authorName, 'Mikhayl');
+  assert.equal(parsed.synopsis, 'Kisah tentang dua orang dan waktu.');
+  assert.equal(parsed.workType, 'novel');
+  assert.equal(parsed.sourceFormat, 'allChapters-script');
+  assert.equal(parsed.chapters.length, 2);
+
+  assert.equal(parsed.chapters[0].num, 'Prolog — Bab A');
+  assert.equal(parsed.chapters[0].isPrologue, true);
+  assert.equal(parsed.chapters[0].bgm, 'robbers');
+  assert.equal(parsed.chapters[0].effect, 'pasir_jambu');
+  assert.ok(!parsed.chapters[0].content.includes('<script'));
+
+  assert.equal(parsed.chapters[1].isEnding, true);
+  assert.equal(parsed.chapters[1].bgm, 'kota');
+  assert.ok(!parsed.chapters[1].content.includes('onclick='));
+  assert.ok(!parsed.chapters[1].content.includes('javascript:alert'));
+
+  const doc0 = parseLegacyHtmlToTiptapDoc(parsed.chapters[0].content);
+  assert.deepEqual(
+    doc0.content.map((n) => n.type),
+    ['paragraph', 'innerThoughtBlock', 'customNarrativeBlock'],
+  );
+  assert.equal(doc0.content[2].attrs?.variant, 'letter');
+});
+
+test('parseNovelHtmlFile falls back to generic HTML documents and sanitizes unsafe markup', () => {
+  const genericHtml = `<!DOCTYPE html>
+<html>
+<head><title>Catatan Hujan</title></head>
+<body>
+  <p>Paragraf pertama tentang hujan sore.</p>
+  <div class="oma-box"><p>Pesan singkat dari masa lalu.</p></div>
+  <iframe src="https://evil.example"></iframe>
+</body>
+</html>`;
+
+  const parsed = parseNovelHtmlFile(genericHtml, 'catatan.html');
+  assert.equal(parsed.title, 'Catatan Hujan');
+  assert.equal(parsed.workType, 'cerpen');
+  assert.equal(parsed.sourceFormat, 'single-document');
+  assert.equal(parsed.chapters.length, 1);
+  assert.ok(!parsed.chapters[0].content.includes('<iframe'));
+
+  const cleaned = sanitizeImportedChapterHtml(
+    '<p onclick="x()">Halo</p><script>bad()</script>',
+  );
+  assert.ok(!cleaned.includes('onclick'));
+  assert.ok(!cleaned.includes('<script'));
+});

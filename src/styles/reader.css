@@ -414,4 +414,38 @@ body.reduce-motion .para-highlight-flash { animation: none; background: var(--ac
   overflow: hidden;
 }
 
-
+/* Imported narrative boxes (letter-box, oma-box, oma-quote, hr.divider) */
+.letter-box,
+.oma-box {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.15rem 1.35rem;
+  margin: 1.5rem 0;
+  font-family: var(--font-serif);
+}
+.letter-box {
+  font-style: italic;
+}
+.oma-quote {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink);
+}
+.letter-box p:last-child,
+.oma-box p:last-child,
+.oma-quote p:last-child {
+  margin-bottom: 0;
+}
+.prose hr.divider {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2rem auto;
+  width: 50%;
+}

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" width="100%" height="190" role="img" aria-label="Dual-Deck Zero-Delay Audio Engine Visualizer">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1a17"/>
+      <stop offset="100%" stop-color="#12110f"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#c97d5a"/>
+      <stop offset="100%" stop-color="#f0a581"/>
+    </linearGradient>
+    <style>
+      .eq { transform-box: fill-box; transform-origin: bottom center; }
+      .b1 { animation: eq1 0.85s ease-in-out infinite alternate; }
+      .b2 { animation: eq2 0.65s ease-in-out infinite alternate; }
+      .b3 { animation: eq3 1.05s ease-in-out infinite alternate; }
+      .b4 { animation: eq4 0.72s ease-in-out infinite alternate; }
+      .b5 { animation: eq5 0.92s ease-in-out infinite alternate; }
+      @keyframes eq1 { from { transform: scaleY(0.28); } to { transform: scaleY(1.0); } }
+      @keyframes eq2 { from { transform: scaleY(0.45); } to { transform: scaleY(0.95); } }
+      @keyframes eq3 { from { transform: scaleY(0.2); }  to { transform: scaleY(0.88); } }
+      @keyframes eq4 { from { transform: scaleY(0.55); } to { transform: scaleY(1.0); } }
+      @keyframes eq5 { from { transform: scaleY(0.32); } to { transform: scaleY(0.82); } }
+    </style>
+  </defs>
+
+  <rect width="960" height="190" rx="14" fill="url(#cardBg)" stroke="#e0926d" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Deck A Card -->
+  <g transform="translate(26, 26)">
+    <rect width="230" height="138" rx="10" fill="#12110f" stroke="#e0926d" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="20" cy="22" r="4.5" fill="#6ee7b7">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#6ee7b7">DECK A · ACTIVE</text>
+    <text x="16" y="58" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#eadecc">about_you.mp3</text>
+    <text x="16" y="78" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#969089">Volume 0.42 · Loop ON</text>
+    <rect x="16" y="98" width="198" height="6" rx="3" fill="#2c241c"/>
+    <rect x="16" y="98" width="120" height="6" rx="3" fill="#e0926d">
+      <animate attributeName="width" values="30;185;30" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="16" y="122" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#f0a581">Estafet Continuity: LOCKED</text>
+  </g>
+
+  <!-- Crossfade Bridge -->
+  <g transform="translate(268, 60)">
+    <path d="M0 18 C 35 18, 45 52, 84 52" fill="none" stroke="#e0926d" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M0 52 C 35 52, 45 18, 84 18" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-opacity="0.7"/>
+    <circle r="4" fill="#f0a581">
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M0 52 C 35 52, 45 18, 84 18"/>
+    </circle>
+    <text x="42" y="76" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#eadecc" opacity="0.8">380ms</text>
+    <text x="42" y="89" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#969089">CROSSFADE</text>
+  </g>
+
+  <!-- Deck B Card -->
+  <g transform="translate(364, 26)">
+    <rect width="230" height="138" rx="10" fill="#12110f" stroke="#eadecc" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="20" cy="22" r="4.5" fill="#f0a581">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#f0a581">DECK B · WARM POOL</text>
+    <text x="16" y="58" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#eadecc">robbers.mp3</text>
+    <text x="16" y="78" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#969089">Preloaded on Card Hover</text>
+    <rect x="16" y="98" width="198" height="24" rx="6" fill="#2c241c"/>
+    <text x="115" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#eadecc">READY AT t = 0ms</text>
+  </g>
+
+  <!-- Right Live Equalizer -->
+  <g transform="translate(622, 26)">
+    <rect width="312" height="138" rx="10" fill="#12110f" stroke="#e0926d" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="18" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#e0926d">AUDIO SPECTRUM · 8 PRESETS + CUSTOM</text>
+
+    <g transform="translate(22, 42)">
+      <rect class="eq b1" x="0"   y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b2" x="15"  y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b3" x="30"  y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b4" x="45"  y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b5" x="60"  y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b2" x="75"  y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b1" x="90"  y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b4" x="105" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b3" x="120" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b5" x="135" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b1" x="150" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b2" x="165" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b4" x="180" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b3" x="195" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b5" x="210" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b2" x="225" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b1" x="240" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+      <rect class="eq b4" x="255" y="10" width="9" height="58" rx="4.5" fill="url(#barGrad)"/>
+    </g>
+
+    <text x="18" y="126" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#969089">
+      default · about_you · somebody · breathe · watchsleep · kota · cute
+    </text>
+  </g>
+</svg>

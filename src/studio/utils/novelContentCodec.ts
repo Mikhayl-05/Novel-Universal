@@ -269,6 +269,17 @@ export function parseLegacyHtmlToTiptapDoc(rawHtml: string): TiptapDocJson {
     const lineHeight = parseStyleLineHeight(attrsRaw);
 
     if (tagName === 'p') {
+      if (classAttr.includes('inner-thought')) {
+        const inlineNodes = parseInlineHtml(innerHtml.trim());
+        blocks.push({
+          type: 'innerThoughtBlock',
+          attrs: {
+            tone: extractAttr(attrsRaw, 'data-tone') || 'reflective',
+          },
+          ...(inlineNodes.length > 0 ? { content: inlineNodes } : {}),
+        });
+        continue;
+      }
       const inlineNodes = parseInlineHtml(innerHtml);
       const attrs: Record<string, unknown> = {};
       if (textAlign) attrs.textAlign = textAlign;
@@ -447,6 +458,9 @@ export function parseLegacyHtmlToTiptapDoc(rawHtml: string): TiptapDocJson {
       tagName === 'div' &&
       (classAttr.includes('flashback-wrap') ||
         classAttr.includes('chat-box') ||
+        classAttr.includes('letter-box') ||
+        classAttr.includes('oma-box') ||
+        classAttr.includes('oma-quote') ||
         classAttr.includes('novel-narrative-card'))
     ) {
       let variant: NarrativeVariant = 'flashback';
@@ -456,6 +470,12 @@ export function parseLegacyHtmlToTiptapDoc(rawHtml: string): TiptapDocJson {
       if (classAttr.includes('chat-box')) {
         variant = 'chat';
         label = 'Chat Log';
+      } else if (classAttr.includes('letter-box')) {
+        variant = 'letter';
+        label = 'Surat';
+      } else if (classAttr.includes('oma-box') || classAttr.includes('oma-quote')) {
+        variant = 'note';
+        label = 'Catatan';
       } else if (classAttr.includes('novel-narrative-card')) {
         variant = (extractAttr(attrsRaw, 'data-variant') as NarrativeVariant) || 'letter';
         const lblMatch = /^<div\s+class=["']novel-narrative-card-label["'][^>]*>([\s\S]*?)<\/div>/i.exec(

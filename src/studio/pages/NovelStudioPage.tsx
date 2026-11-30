@@ -33,9 +33,11 @@ import {
   StudioMobileMoreSheet,
   type MobileSheetKind,
 } from '../components/StudioMobileDock';
+import type { ParsedImportedHtmlNovel } from '../../utils/htmlNovelImporter';
 import {
   ConflictBanner,
   DeleteChapterModal,
+  ImportHtmlWorkModal,
   InsertLinkModal,
   NewWorkModal,
   PublishModal,
@@ -57,6 +59,7 @@ import {
   fetchChaptersByNovel,
   fetchNovelsWithStats,
   insertChapter,
+  insertChaptersBatch,
   persistChapterSortOrders,
   publishChapterRpc,
   updateChapterStatusById,
@@ -88,6 +91,7 @@ import {
   EMPTY_TIPTAP_DOC,
   extractDocumentMetrics,
   extractDocumentOutline,
+  parseLegacyHtmlToTiptapDoc,
   serializeTiptapDocToReaderHtml,
 } from '../utils/novelContentCodec';
 
@@ -157,6 +161,9 @@ export function NovelStudioPage() {
   const [deleting, setDeleting] = useState(false);
   const [newNovelOpen, setNewNovelOpen] = useState(false);
   const [creatingNovel, setCreatingNovel] = useState(false);
+  const [importHtmlOpen, setImportHtmlOpen] = useState(false);
+  const [importingHtml, setImportingHtml] = useState(false);
+  const [importProgressText, setImportProgressText] = useState<string | null>(null);
   const [workSettingsTarget, setWorkSettingsTarget] = useState<StudioNovel | null>(null);
   const [savingWorkSettings, setSavingWorkSettings] = useState(false);
   const [linkModalOpen, setLinkModalOpen] = useState(false);
@@ -923,6 +930,127 @@ export function NovelStudioPage() {
     }
   };
 
+  const handleImportHtmlWork = async (input: {
+    targetMode: 'new-work' | 'append-chapters';
+    parsed: ParsedImportedHtmlNovel;
+    title: string;
+    subtitle: string;
+    authorName: string;
+    synopsis: string;
+    workType: WorkType;
+    status: NovelStatus;
+    publishChaptersImmediately: boolean;
+  }) => {
+    setImportingHtml(true);
+    setImportProgressText('Menyiapkan proyek impor…');
+    try {
+      let targetNovel: StudioNovel;
+      let existingList: StudioChapter[] = [];
+
+      if (input.targetMode === 'append-chapters' && activeNovel) {
+        targetNovel = activeNovel;
+        existingList = chaptersRef.current;
+      } else {
+        targetNovel = await createNovel({
+          title: input.title,
+          subtitle: input.subtitle,
+          authorName: input.authorName,
+          synopsis: input.synopsis,
+          workType: input.workType,
+          status: input.status,
+        });
+      }
+
+      const payloads: StudioChapter[] = [];
+      let rollingDrafts = [...existingList];
+
+      for (let i = 0; i < input.parsed.chapters.length; i++) {
+        const ch = input.parsed.chapters[i];
+        if (i === 0 || (i + 1) % 10 === 0 || i === input.parsed.chapters.length - 1) {
+          setImportProgressText(
+            `Mengonversi bagian ${i + 1} dari ${input.parsed.chapters.length} ke format editor…`,
+          );
+        }
+
+        const docJson = parseLegacyHtmlToTiptapDoc(ch.content);
+        const serializedHtml = serializeTiptapDocToReaderHtml(docJson);
+        const payload = createNewChapterPayload(targetNovel.id, rollingDrafts, {
+          workType: targetNovel.workType,
+          num: ch.num,
+          title: ch.title,
+          setting: ch.setting,
+          feeling: ch.feeling ?? '',
+          isPrologue: ch.isPrologue,
+          isEnding: ch.isEnding,
+          draftDoc: docJson,
+          draftHtml: serializedHtml,
+          draftBgm: ch.bgm,
+          draftEffect: ch.effect,
+        });
+        payloads.push(payload);
+        rollingDrafts.push(payload);
+      }
+
+      setImportProgressText(
+        `Menyimpan ${payloads.length} bagian ke database Supabase…`,
+      );
+      let savedChapters = await insertChaptersBatch(payloads, (savedCount, total) => {
+        setImportProgressText(
+          `Menyimpan ke Supabase: ${savedCount} dari ${total} bagian…`,
+        );
+      });
+
+      if (input.publishChaptersImmediately && savedChapters.length > 0) {
+        const publishedList: StudioChapter[] = [];
+        const publishChunkSize = 4;
+        for (let i = 0; i < savedChapters.length; i += publishChunkSize) {
+          const chunk = savedChapters.slice(i, i + publishChunkSize);
+          setImportProgressText(
+            `Memublikasikan ${Math.min(i + chunk.length, savedChapters.length)} dari ${savedChapters.length} bagian…`,
+          );
+          const results = await Promise.all(
+            chunk.map(async (item) => {
+              try {
+                return await publishChapterRpc(item.id);
+              } catch {
+                return item;
+              }
+            }),
+          );
+          publishedList.push(...results);
+        }
+        savedChapters = publishedList;
+      }
+
+      const finalChapterList = [...existingList, ...savedChapters].sort(
+        (a, b) => a.sortOrder - b.sortOrder,
+      );
+
+      const summary = toSummaryFromNovel(targetNovel, finalChapterList);
+      setNovels((prev) => {
+        const idx = prev.findIndex((n) => n.id === summary.id);
+        if (idx === -1) return [summary, ...prev];
+        return prev.map((n) => (n.id === summary.id ? summary : n));
+      });
+
+      setActiveNovelId(targetNovel.id);
+      commitChaptersState(finalChapterList);
+      setActiveChapterId(savedChapters[0]?.id ?? finalChapterList[0]?.id ?? null);
+      setEditorReloadCounter((n) => n + 1);
+      setStudioScreen('workspace');
+      setViewMode('editor');
+      setImportHtmlOpen(false);
+      showNotice(
+        `Berhasil mengimpor ${savedChapters.length} bagian ke "${targetNovel.title}" di Supabase.`,
+      );
+    } catch (err) {
+      showNotice(err instanceof Error ? err.message : 'Gagal mengimpor file HTML.');
+    } finally {
+      setImportingHtml(false);
+      setImportProgressText(null);
+    }
+  };
+
   const handleSaveWorkSettings = async (
     novelId: string,
     patch: {
@@ -1063,6 +1191,7 @@ export function NovelStudioPage() {
           onToggleTheme={toggleStudioTheme}
           onSignOut={() => void auth.signOut()}
           onOpenNewWork={() => setNewNovelOpen(true)}
+          onOpenImportHtml={() => setImportHtmlOpen(true)}
           onOpenWork={(work) =>
             void openNovelInWorkspace(work.id, work.latestChapterId)
           }
@@ -1271,6 +1400,7 @@ export function NovelStudioPage() {
                   if (activeChapter) void handleDuplicateChapter(activeChapter);
                 }}
                 onOpenNewNovel={() => setNewNovelOpen(true)}
+                onOpenImportHtml={() => setImportHtmlOpen(true)}
                 onOpenWorkSettings={() => {
                   if (activeNovel) setWorkSettingsTarget(activeNovel);
                 }}
@@ -1336,6 +1466,7 @@ export function NovelStudioPage() {
                       outline={outline}
                       onSelectNovel={(id) => void handleSelectNovel(id)}
                       onOpenNewNovel={() => setNewNovelOpen(true)}
+                      onOpenImportHtml={() => setImportHtmlOpen(true)}
                       onOpenWorkSettings={() => {
                         if (activeNovel) setWorkSettingsTarget(activeNovel);
                       }}
@@ -1474,6 +1605,10 @@ export function NovelStudioPage() {
                             setMobileSheet(null);
                             setNewNovelOpen(true);
                           }}
+                          onOpenImportHtml={() => {
+                            setMobileSheet(null);
+                            setImportHtmlOpen(true);
+                          }}
                           onOpenWorkSettings={() => {
                             setMobileSheet(null);
                             if (activeNovel) setWorkSettingsTarget(activeNovel);
@@ -1570,6 +1705,7 @@ export function NovelStudioPage() {
                         onRefreshFromServer={() =>
                           void handleManualRefreshFromServer()
                         }
+                        onOpenImportHtml={() => setImportHtmlOpen(true)}
                         onOpenWorkSettings={() => {
                           if (activeNovel) setWorkSettingsTarget(activeNovel);
                         }}
@@ -1636,6 +1772,15 @@ export function NovelStudioPage() {
         busy={creatingNovel}
         onCreateWork={handleCreateWork}
         onClose={() => setNewNovelOpen(false)}
+      />
+
+      <ImportHtmlWorkModal
+        open={importHtmlOpen}
+        busy={importingHtml}
+        progressText={importProgressText}
+        activeNovel={studioScreen === 'workspace' ? activeNovel : null}
+        onImportWork={handleImportHtmlWork}
+        onClose={() => setImportHtmlOpen(false)}
       />
 
       <WorkSettingsModal

@@ -3,15 +3,21 @@ import {
   AlertTriangle,
   BookPlus,
   CheckCircle2,
+  FileCode2,
   ImagePlus,
   Keyboard,
   Link as LinkIcon,
   Settings,
   Trash2,
+  Upload,
   UploadCloud,
   X,
 } from 'lucide-react';
 import type { WorkType } from '../../types/novel';
+import {
+  parseNovelHtmlFile,
+  type ParsedImportedHtmlNovel,
+} from '../../utils/htmlNovelImporter';
 import { uploadCoverImageFile } from '../services/studioRepository';
 import type {
   ConflictPayload,
@@ -949,6 +955,328 @@ export function ShortcutsModal({
             Mengerti
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+export function ImportHtmlWorkModal({
+  open,
+  busy,
+  progressText,
+  activeNovel,
+  onImportWork,
+  onClose,
+}: {
+  open: boolean;
+  busy: boolean;
+  progressText: string | null;
+  activeNovel: StudioNovel | null;
+  onImportWork: (input: {
+    targetMode: 'new-work' | 'append-chapters';
+    parsed: ParsedImportedHtmlNovel;
+    title: string;
+    subtitle: string;
+    authorName: string;
+    synopsis: string;
+    workType: WorkType;
+    status: NovelStatus;
+    publishChaptersImmediately: boolean;
+  }) => Promise<void>;
+  onClose: () => void;
+}) {
+  const [targetMode, setTargetMode] = useState<'new-work' | 'append-chapters'>('new-work');
+  const [fileName, setFileName] = useState('');
+  const [parsed, setParsed] = useState<ParsedImportedHtmlNovel | null>(null);
+  const [title, setTitle] = useState('');
+  const [subtitle, setSubtitle] = useState('');
+  const [authorName, setAuthorName] = useState('');
+  const [synopsis, setSynopsis] = useState('');
+  const [workType, setWorkType] = useState<WorkType>('novel');
+  const [status, setStatus] = useState<NovelStatus>('published');
+  const [publishImmediately, setPublishImmediately] = useState(false);
+  const [parseError, setParseError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setTargetMode('new-work');
+    setFileName('');
+    setParsed(null);
+    setTitle('');
+    setSubtitle('');
+    setAuthorName('');
+    setSynopsis('');
+    setWorkType('novel');
+    setStatus('published');
+    setPublishImmediately(false);
+    setParseError(null);
+  }, [open]);
+
+  if (!open) return null;
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setParseError(null);
+    try {
+      const text = await file.text();
+      const result = parseNovelHtmlFile(text, file.name);
+      setFileName(file.name);
+      setParsed(result);
+      setTitle(result.title);
+      setSubtitle(result.subtitle);
+      setAuthorName(result.authorName);
+      setSynopsis(result.synopsis);
+      setWorkType(result.workType);
+    } catch (err) {
+      setParsed(null);
+      setFileName(file.name);
+      setParseError(
+        err instanceof Error ? err.message : 'Gagal membaca file HTML novel.',
+      );
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!parsed) return;
+    if (targetMode === 'new-work' && !title.trim()) return;
+    await onImportWork({
+      targetMode,
+      parsed,
+      title: title.trim(),
+      subtitle: subtitle.trim(),
+      authorName: authorName.trim(),
+      synopsis: synopsis.trim(),
+      workType,
+      status,
+      publishChaptersImmediately: publishImmediately,
+    });
+  };
+
+  return (
+    <div
+      className="studio-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="import-html-modal-title"
+    >
+      <div className="studio-modal-card studio-modal-scroll studio-allow-select">
+        <div className="studio-modal-head">
+          <h2 id="import-html-modal-title">
+            <FileCode2 size={18} /> Impor Karya dari File HTML
+          </h2>
+          <button
+            type="button"
+            className="studio-icon-btn"
+            aria-label="Tutup"
+            disabled={busy}
+            onClick={onClose}
+          >
+            <X size={16} />
+          </button>
+        </div>
+
+        <form onSubmit={(e) => void handleSubmit(e)}>
+          <div className="studio-modal-body studio-modal-form">
+            <p className="studio-modal-sub">
+              Unggah file <code>.html</code> novel Anda (mendukung format reader tunggal{' '}
+              <code>const allChapters = [...]</code> maupun file HTML biasa). Seluruh
+              bab, BGM, dan VFX akan dikonversi ke draft Studio Editor.
+            </p>
+
+            {activeNovel && (
+              <div className="studio-field">
+                <label>Tujuan Impor</label>
+                <div className="studio-type-grid" role="radiogroup" aria-label="Tujuan impor">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={targetMode === 'new-work'}
+                    className={`studio-type-btn${targetMode === 'new-work' ? ' is-active' : ''}`}
+                    onClick={() => setTargetMode('new-work')}
+                    disabled={busy}
+                  >
+                    <strong>Buat Karya Baru</strong>
+                    <small>Proyek terpisah di Studio</small>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={targetMode === 'append-chapters'}
+                    className={`studio-type-btn${targetMode === 'append-chapters' ? ' is-active' : ''}`}
+                    onClick={() => setTargetMode('append-chapters')}
+                    disabled={busy}
+                  >
+                    <strong>Tambah ke Karya Aktif</strong>
+                    <small>{activeNovel.title}</small>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="studio-field">
+              <label>Pilih File HTML</label>
+              <label className="studio-btn studio-btn-secondary studio-file-label">
+                <Upload size={14} />
+                <span>{fileName ? fileName : 'Pilih File .html / .htm…'}</span>
+                <input
+                  type="file"
+                  accept=".html,.htm,text/html"
+                  hidden
+                  disabled={busy}
+                  onChange={(e) => void handleFileChange(e)}
+                />
+              </label>
+            </div>
+
+            {parseError && (
+              <div className="studio-auth-notice error" role="alert">
+                <AlertTriangle size={16} />
+                <span>{parseError}</span>
+              </div>
+            )}
+
+            {parsed && (
+              <>
+                <div className="studio-auth-notice ok">
+                  <CheckCircle2 size={16} />
+                  <span>
+                    Terdeteksi <strong>{parsed.chapters.length} bagian/bab</strong> (
+                    {parsed.sourceFormat === 'allChapters-script'
+                      ? 'format allChapters'
+                      : parsed.sourceFormat === 'html-sections'
+                        ? 'multi-bagian HTML'
+                        : 'dokumen HTML tunggal'}
+                    ).
+                  </span>
+                </div>
+
+                {targetMode === 'new-work' && (
+                  <>
+                    <div className="studio-field">
+                      <label htmlFor="studio-import-title">Judul Karya</label>
+                      <input
+                        id="studio-import-title"
+                        type="text"
+                        required
+                        disabled={busy}
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="studio-field">
+                      <label>Jenis Karya</label>
+                      <div className="studio-type-grid">
+                        {WORK_TYPE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className={`studio-type-btn${workType === opt.value ? ' is-active' : ''}`}
+                            disabled={busy}
+                            onClick={() => setWorkType(opt.value)}
+                          >
+                            <strong>{opt.label}</strong>
+                            <small>{opt.desc}</small>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="studio-field">
+                      <label htmlFor="studio-import-subtitle">Subjudul</label>
+                      <input
+                        id="studio-import-subtitle"
+                        type="text"
+                        disabled={busy}
+                        value={subtitle}
+                        onChange={(e) => setSubtitle(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="studio-field">
+                      <label htmlFor="studio-import-author">Nama Penulis</label>
+                      <input
+                        id="studio-import-author"
+                        type="text"
+                        disabled={busy}
+                        value={authorName}
+                        onChange={(e) => setAuthorName(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="studio-field">
+                      <label htmlFor="studio-import-synopsis">Sinopsis</label>
+                      <textarea
+                        id="studio-import-synopsis"
+                        rows={2}
+                        disabled={busy}
+                        value={synopsis}
+                        onChange={(e) => setSynopsis(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="studio-field">
+                      <label htmlFor="studio-import-status">Visibilitas di Beranda</label>
+                      <select
+                        id="studio-import-status"
+                        disabled={busy}
+                        value={status}
+                        onChange={(e) => setStatus(e.target.value as NovelStatus)}
+                      >
+                        <option value="published">Terbit di Beranda</option>
+                        <option value="draft">Draft (Tersembunyi)</option>
+                      </select>
+                    </div>
+                  </>
+                )}
+
+                <label className="studio-check-row">
+                  <input
+                    type="checkbox"
+                    checked={publishImmediately}
+                    disabled={busy}
+                    onChange={(e) => setPublishImmediately(e.target.checked)}
+                  />
+                  <span>Langsung publikasikan semua bab setelah diimpor</span>
+                </label>
+              </>
+            )}
+
+            {progressText && (
+              <div className="studio-auth-notice info" role="status">
+                <span>{progressText}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="studio-modal-foot">
+            <button
+              type="button"
+              className="studio-btn studio-btn-secondary"
+              disabled={busy}
+              onClick={onClose}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              className="studio-btn studio-btn-primary"
+              disabled={busy || !parsed || (targetMode === 'new-work' && !title.trim())}
+            >
+              <Upload size={15} />
+              <span>
+                {busy
+                  ? 'Mengimpor…'
+                  : parsed
+                    ? `Impor ${parsed.chapters.length} Bab`
+                    : 'Impor HTML'}
+              </span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );

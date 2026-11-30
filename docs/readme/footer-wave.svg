@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="100%" height="140" role="img" aria-label="Ruang Karya Footer">
+  <defs>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c1e14"/>
+      <stop offset="50%" stop-color="#c97d5a"/>
+      <stop offset="100%" stop-color="#2c1e14"/>
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12110f"/>
+      <stop offset="50%" stop-color="#e0926d" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#12110f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="140" rx="14" fill="#12110f"/>
+
+  <!-- Back Wave -->
+  <path fill="url(#waveGrad2)" opacity="0.6">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite"
+      values="
+        M0,65 C280,15 480,105 780,55 C980,22 1100,80 1200,58 L1200,140 L0,140 Z;
+        M0,55 C260,100 520,18 800,72 C1000,104 1110,35 1200,68 L1200,140 L0,140 Z;
+        M0,65 C280,15 480,105 780,55 C980,22 1100,80 1200,58 L1200,140 L0,140 Z
+      "/>
+  </path>
+
+  <!-- Front Wave -->
+  <path fill="url(#waveGrad1)" opacity="0.55">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite"
+      values="
+        M0,85 C300,120 520,40 820,88 C1020,115 1120,62 1200,82 L1200,140 L0,140 Z;
+        M0,78 C320,42 540,118 840,70 C1020,42 1120,105 1200,78 L1200,140 L0,140 Z;
+        M0,85 C300,120 520,40 820,88 C1020,115 1120,62 1200,82 L1200,140 L0,140 Z
+      "/>
+  </path>
+
+  <!-- Rising Ember Dots -->
+  <circle cx="240" cy="110" r="2" fill="#f0a581" opacity="0.6">
+    <animate attributeName="cy" values="120;25;120" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="960" cy="105" r="2.2" fill="#e0926d" opacity="0.55">
+    <animate attributeName="cy" values="125;30;125" dur="7s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="600" y="96" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" fill="#f5ece5">
+    ✦  Kisah yang mungkin pernah kamu rasakan — novel.mikhayl.my.id  ✦
+  </text>
+  <text x="600" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" letter-spacing="1.2" fill="#eadecc" opacity="0.75">
+    RUANG KARYA DIGITAL · NOVEL · CERPEN · CATATAN · STUDIO EDITORIAL
+  </text>
+</svg>

@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="100%" height="440" role="img" aria-label="Ilustrasi Plot Ariel dan Alie — Pohon Jambu, Es Teh, dan Janji Kelingking">
+  <defs>
+    <linearGradient id="sceneSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12110f"/>
+      <stop offset="55%" stop-color="#1f1713"/>
+      <stop offset="100%" stop-color="#2b1b13"/>
+    </linearGradient>
+
+    <radialGradient id="sunsetGlow" cx="30%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#e0926d" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#c97d5a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#12110f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="promiseAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f0a581" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#e0926d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="iceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0926d" stop-opacity="0.25"/>
+      <stop offset="40%" stop-color="#c97d5a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7c3f23" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <filter id="warmBloom" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .tree-sway { animation: sway 7s ease-in-out infinite; transform-origin: 185px 340px; }
+      .wing-a { animation: wFlap 0.42s ease-in-out infinite alternate; transform-origin: 20px 16px; }
+      .wing-b { animation: wFlap 0.42s ease-in-out infinite alternate; transform-origin: 20px 16px; }
+      .sketch-stroke { stroke-dasharray: 120; stroke-dashoffset: 120; animation: drawPlot 4.5s ease-out infinite; }
+      .pinky-glow { animation: pinkyPulse 3s ease-in-out infinite; }
+
+      @keyframes sway {
+        0%, 100% { transform: rotate(-1deg); }
+        50% { transform: rotate(1.4deg); }
+      }
+      @keyframes wFlap {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0.3); }
+      }
+      @keyframes drawPlot {
+        0% { stroke-dashoffset: 120; opacity: 0.2; }
+        55% { stroke-dashoffset: 0; opacity: 0.95; }
+        100% { stroke-dashoffset: 0; opacity: 0.35; }
+      }
+      @keyframes pinkyPulse {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background & Ambient Frame -->
+  <rect width="1000" height="440" rx="18" fill="url(#sceneSky)"/>
+  <rect width="1000" height="440" rx="18" fill="url(#sunsetGlow)"/>
+  <rect x="14" y="14" width="972" height="412" rx="12" fill="none" stroke="#e0926d" stroke-opacity="0.30" stroke-width="1"/>
+
+  <!-- Twinkling Twilight Stars -->
+  <g fill="#f5ece5">
+    <circle cx="72" cy="54" r="1.4" opacity="0.5"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="145" cy="40" r="1.8" opacity="0.7"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="385" cy="48" r="1.5" opacity="0.6"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.8s" repeatCount="indefinite"/></circle>
+    <circle cx="445" cy="86" r="1.2" opacity="0.45"><animate attributeName="opacity" values="0.15;0.75;0.15" dur="5s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- LEFT SCENE: Pohon Jambu + Tilted Bench + 2 Es Teh + Pinky Promise + Journal -->
+  <g>
+    <!-- Horizon Ground -->
+    <path d="M28 345 Q240 326 472 346 L472 365 L28 365 Z" fill="#171310" stroke="#e0926d" stroke-opacity="0.2" stroke-width="1"/>
+
+    <!-- Pohon Jambu Silhouette (Prolog Bab A & Bab I) -->
+    <g class="tree-sway">
+      <!-- Trunk & Branches -->
+      <path d="M115 344 Q122 255 110 185 Q102 145 78 115" fill="none" stroke="#3c2a21" stroke-width="14" stroke-linecap="round"/>
+      <path d="M113 218 Q155 170 212 142" fill="none" stroke="#3c2a21" stroke-width="9" stroke-linecap="round"/>
+      <path d="M112 200 Q72 168 48 145" fill="none" stroke="#3c2a21" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Foliage Canopy -->
+      <g fill="#222a1e" fill-opacity="0.88" stroke="#e0926d" stroke-opacity="0.18" stroke-width="1">
+        <ellipse cx="118" cy="112" rx="74" ry="44"/>
+        <ellipse cx="188" cy="126" rx="64" ry="38"/>
+        <ellipse cx="74" cy="134" rx="46" ry="32"/>
+        <ellipse cx="234" cy="148" rx="40" ry="26"/>
+      </g>
+
+      <!-- Tiny Pink Jambu Fruit & Leaves -->
+      <circle cx="164" cy="142" r="4.5" fill="#e0926d" opacity="0.75"/>
+      <circle cx="212" cy="156" r="4" fill="#f0a581" opacity="0.65"/>
+      <circle cx="96" cy="148" r="4" fill="#e0926d" opacity="0.6"/>
+    </g>
+
+    <!-- Falling Pasir Jambu Particles & Leaves -->
+    <g>
+      <circle cx="152" cy="150" r="2.6" fill="#e0926d"><animate attributeName="cy" values="145;336" dur="4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.85;0" dur="4.2s" repeatCount="indefinite"/></circle>
+      <circle cx="204" cy="160" r="2.2" fill="#f0d7a0"><animate attributeName="cy" values="155;338" dur="5.0s" begin="1.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0" dur="5.0s" begin="1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="88" cy="158" r="2.4" fill="#a0c878"><animate attributeName="cy" values="158;340" dur="4.6s" begin="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.75;0" dur="4.6s" begin="2.2s" repeatCount="indefinite"/></circle>
+      <path d="M180 150 Q188 150 188 160 Q180 160 180 150 Z" fill="#64aa50" opacity="0.75">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 24,180" dur="5.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="5.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Centerpiece: Tilted Bench (Bab IX: Es Teh & Jarak 10cm) -->
+    <g transform="translate(178, 250) rotate(2.5)">
+      <!-- Bench Legs -->
+      <line x1="22" y1="42" x2="18" y2="88" stroke="#5a4334" stroke-width="5" stroke-linecap="round"/>
+      <line x1="228" y1="42" x2="232" y2="88" stroke="#5a4334" stroke-width="5" stroke-linecap="round"/>
+      <!-- Bench Seat -->
+      <rect x="0" y="32" width="252" height="14" rx="4" fill="#2c221b" stroke="#e0926d" stroke-opacity="0.45" stroke-width="1.2"/>
+
+      <!-- Two Silhouettes sitting close (10cm gap) -->
+      <!-- Ariel (left) -->
+      <g transform="translate(64, -36)">
+        <circle cx="24" cy="14" r="13" fill="#241e1a" stroke="#e0926d" stroke-opacity="0.55" stroke-width="1.2"/>
+        <path d="M6 68 Q8 34 24 32 Q40 34 42 68 Z" fill="#241e1a" stroke="#e0926d" stroke-opacity="0.45" stroke-width="1.2"/>
+      </g>
+      <!-- Alie (right, slightly leaning in) -->
+      <g transform="translate(132, -30)">
+        <circle cx="22" cy="14" r="12.5" fill="#241e1a" stroke="#f0a581" stroke-opacity="0.65" stroke-width="1.2"/>
+        <!-- Hair tie detail -->
+        <path d="M12 10 Q22 2 34 10" fill="none" stroke="#a855f7" stroke-opacity="0.65" stroke-width="2"/>
+        <path d="M6 62 Q7 32 22 30 Q37 32 38 62 Z" fill="#241e1a" stroke="#f0a581" stroke-opacity="0.5" stroke-width="1.2"/>
+      </g>
+
+      <!-- Glowing 10cm Distance Marker -->
+      <line x1="108" y1="12" x2="136" y2="12" stroke="#f0a581" stroke-width="1" stroke-dasharray="3 2" opacity="0.75"/>
+      <text x="122" y="6" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" fill="#f0a581" opacity="0.9">10 cm</text>
+
+      <!-- Two Glasses of Es Teh on Bench Edge -->
+      <g transform="translate(16, 4)">
+        <polygon points="2,0 18,0 16,28 4,28" fill="url(#iceGrad)" stroke="#eadecc" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="12" y1="-8" x2="9" y2="24" stroke="#f5ece5" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="6" y="7" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45"/>
+        <rect x="11" y="13" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.4"/>
+      </g>
+      <g transform="translate(214, 4)">
+        <polygon points="2,0 18,0 16,28 4,28" fill="url(#iceGrad)" stroke="#eadecc" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="8" y1="-8" x2="11" y2="24" stroke="#f0a581" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="6" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45"/>
+        <rect x="10" y="15" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.4"/>
+      </g>
+    </g>
+
+    <!-- Linked Pinky Promise Glow Above Scene -->
+    <g transform="translate(302, 118)">
+      <circle cx="0" cy="-12" r="46" fill="url(#promiseAura)"/>
+      <g class="pinky-glow" filter="url(#warmBloom)">
+        <path d="M-28 6 Q-36 -8 -24 -18 Q-12 -26 -8 -15 L-8 6" fill="none" stroke="#e0926d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 6 Q36 -8 24 -18 Q12 -26 8 -15 L8 6" fill="none" stroke="#f0a581" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-8 -15 Q0 -23 8 -15" fill="none" stroke="#f5ece5" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
+      <text x="0" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#f0a581">janji kelingking</text>
+    </g>
+
+    <!-- Gliding Purple Butterfly (Bab XXIX - XXX) -->
+    <g>
+      <animateMotion dur="8.5s" repeatCount="indefinite" path="M 75,245 C 145,165 280,190 410,95 C 330,150 185,220 75,245 Z"/>
+      <g transform="scale(0.8)">
+        <g class="wing-a">
+          <ellipse cx="12" cy="14" rx="11" ry="8" fill="#a855f7" fill-opacity="0.72"/>
+          <ellipse cx="10" cy="22" rx="7" ry="5" fill="#c084fc" fill-opacity="0.6"/>
+        </g>
+        <g class="wing-b">
+          <ellipse cx="28" cy="14" rx="11" ry="8" fill="#a855f7" fill-opacity="0.72"/>
+          <ellipse cx="30" cy="22" rx="7" ry="5" fill="#c084fc" fill-opacity="0.6"/>
+        </g>
+        <ellipse cx="20" cy="17" rx="1.6" ry="7" fill="#f5ece5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Vertical Ornamental Separator -->
+  <line x1="485" y1="38" x2="485" y2="355" stroke="#e0926d" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <!-- RIGHT PANEL: Story Plot Card & Artifacts -->
+  <g transform="translate(515, 42)">
+    <!-- Chapter Pill -->
+    <rect x="0" y="0" width="296" height="26" rx="13" fill="#2c241c" stroke="#e0926d" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="14" y="17" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#f0a581">
+      ✦ PLOT IKONIK · PROLOG – BAB XCIII
+    </text>
+
+    <!-- Plot Title -->
+    <text x="0" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" font-style="italic" fill="#f5ece5">
+      Selamanya Itu Lama Banget
+    </text>
+    <text x="0" y="88" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#e0926d">
+      Dari Pohon Jambu TK-B hingga Bangku Es Teh &amp; "Earphone Kita"
+    </text>
+
+    <!-- Quote Box -->
+    <rect x="0" y="106" width="445" height="98" rx="10" fill="#1c1a17" stroke="#e0926d" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="16" y1="122" x2="16" y2="188" stroke="#e0926d" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="30" y="136" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="#eadecc">
+      "Janji. Kita temenan selamanya."
+    </text>
+    <text x="30" y="158" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="#f0a581">
+      "Selamanya itu lama banget."
+    </text>
+    <text x="30" y="180" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="#eadecc">
+      "Iya. Makanya dijanjiin."  — Alie &amp; Ariel
+    </text>
+
+    <!-- Story Plot Artifacts Row: Jurnal "A." + Surat 22 Thn + Earphone + Circuit Keychain -->
+    <g transform="translate(0, 222)">
+      <!-- Artifact 1: Jurnal Gambar "A." -->
+      <rect x="0" y="0" width="138" height="86" rx="9" fill="#1c1a17" stroke="#eadecc" stroke-opacity="0.16"/>
+      <rect x="14" y="14" width="32" height="40" rx="3" fill="#3a281d" stroke="#e0926d" stroke-width="1.2"/>
+      <text x="30" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#f5ece5">A.</text>
+      <path d="M54 24 L120 24 M54 34 L110 34 M54 44 L98 44" stroke="#e0926d" stroke-width="1.5" stroke-linecap="round" class="sketch-stroke"/>
+      <text x="14" y="72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#eadecc">Jurnal Gambar (Bab XVI)</text>
+
+      <!-- Artifact 2: Surat Masa Depan (Bab XXXIX) -->
+      <rect x="152" y="0" width="138" height="86" rx="9" fill="#1c1a17" stroke="#eadecc" stroke-opacity="0.16"/>
+      <rect x="166" y="16" width="42" height="28" rx="3" fill="#2c241c" stroke="#f0a581" stroke-width="1.2"/>
+      <polyline points="166,16 187,32 208,16" fill="none" stroke="#f0a581" stroke-width="1.2"/>
+      <circle cx="226" cy="30" r="6" fill="#e0926d" opacity="0.25"/>
+      <text x="166" y="72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#eadecc">Surat Usia 22 (Bab XXXIX)</text>
+
+      <!-- Artifact 3: Earphone Kita & PCB Keychain (Bab XCIII) -->
+      <rect x="304" y="0" width="141" height="86" rx="9" fill="#1c1a17" stroke="#eadecc" stroke-opacity="0.16"/>
+      <!-- Earphone SVG -->
+      <path d="M324 20 C324 12, 344 12, 344 20 L344 36 M324 20 L324 36" fill="none" stroke="#eadecc" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="324" cy="37" r="4" fill="#e0926d"/>
+      <circle cx="344" cy="37" r="4" fill="#e0926d"/>
+      <!-- Mini PCB Keychain -->
+      <rect x="366" y="18" width="24" height="28" rx="4" fill="#1e3a2f" stroke="#6ee7b7" stroke-width="1"/>
+      <circle cx="378" cy="26" r="2" fill="#f0a581"/>
+      <path d="M372 34 L384 34 M378 28 L378 40" stroke="#6ee7b7" stroke-width="1"/>
+      <text x="316" y="72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#eadecc">Earphone &amp; PCB (Bab XCIII)</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM CHRONOLOGICAL TIMELINE BAR -->
+  <g transform="translate(46, 376)">
+    <line x1="20" y1="16" x2="888" y2="16" stroke="#e0926d" stroke-opacity="0.32" stroke-width="2"/>
+    <!-- Animated Glowing Pulse Traveling Across Years -->
+    <circle r="4.5" fill="#f0a581" filter="url(#warmBloom)">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M 20 16 L 888 16"/>
+    </circle>
+
+    <!-- Nodes -->
+    <circle cx="20" cy="16" r="5" fill="#e0926d"/>
+    <text x="20" y="36" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#eadecc">TK-B · Pohon Jambu</text>
+
+    <circle cx="235" cy="16" r="5" fill="#e0926d"/>
+    <text x="235" y="36" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#eadecc">SD · Angpao &amp; THR</text>
+
+    <circle cx="465" cy="16" r="5" fill="#e0926d"/>
+    <text x="465" y="36" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#eadecc">SMP · Beda Sekolah (LXXVIII–XCIII)</text>
+
+    <circle cx="705" cy="16" r="5" fill="#f0a581"/>
+    <text x="705" y="36" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#eadecc">SMA · Earphone Kita</text>
+
+    <circle cx="888" cy="16" r="5.5" fill="#6ee7b7"/>
+    <text x="888" y="36" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6ee7b7">✦ Bersambung</text>
+  </g>
+</svg>

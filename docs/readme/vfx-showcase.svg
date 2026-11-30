@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 230" width="100%" height="230" role="img" aria-label="7 Efek Suasana Visual (VFX) Ruang Karya">
+  <defs>
+    <style>
+      .wingL { animation: fL 0.45s ease-in-out infinite alternate; transform-origin: 65px 86px; }
+      .wingR { animation: fR 0.45s ease-in-out infinite alternate; transform-origin: 65px 86px; }
+      .sketch1 { stroke-dasharray: 90; stroke-dashoffset: 90; animation: drawS 3.2s ease-out infinite; }
+      .sketch2 { stroke-dasharray: 90; stroke-dashoffset: 90; animation: drawS 3.2s 0.6s ease-out infinite; }
+      .redPulse { animation: redBeat 2.4s ease-in-out infinite; }
+      @keyframes fL { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+      @keyframes fR { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+      @keyframes drawS { 0% { stroke-dashoffset: 90; opacity: 0.2; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.2; } }
+      @keyframes redBeat { 0%, 100% { opacity: 0.18; } 45% { opacity: 0.85; } }
+    </style>
+  </defs>
+
+  <rect width="980" height="230" rx="14" fill="#12110f" stroke="#e0926d" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="24" y="30" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#f0a581">
+    ✦  VISUAL EFFECTS ENGINE — 7 ATMOSPHERIC PRESETS (SCROLL 40% / IMMEDIATE / INLINE CUE)
+  </text>
+
+  <!-- 1. purple_butterfly -->
+  <g transform="translate(20, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#a855f7" stroke-opacity="0.45"/>
+    <g transform="translate(-2, 0)">
+      <animateTransform attributeName="transform" type="translate" values="0,8; 0,-10; 0,8" dur="3.6s" repeatCount="indefinite"/>
+      <g class="wingL">
+        <ellipse cx="48" cy="76" rx="17" ry="13" fill="#a855f7" fill-opacity="0.7"/>
+        <ellipse cx="45" cy="92" rx="12" ry="8" fill="#c084fc" fill-opacity="0.55"/>
+      </g>
+      <g class="wingR">
+        <ellipse cx="82" cy="76" rx="17" ry="13" fill="#a855f7" fill-opacity="0.7"/>
+        <ellipse cx="85" cy="92" rx="12" ry="8" fill="#c084fc" fill-opacity="0.55"/>
+      </g>
+      <ellipse cx="65" cy="84" rx="2.5" ry="12" fill="#eadecc"/>
+    </g>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">purple_butterfly</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Kupu-kupu Ungu</text>
+  </g>
+
+  <!-- 2. pasir_jambu -->
+  <g transform="translate(156, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#e0926d" stroke-opacity="0.45"/>
+    <circle cx="35" cy="30" r="3" fill="#e0926d"><animate attributeName="cy" values="20;112" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="68" cy="24" r="3.5" fill="#f0d7a0"><animate attributeName="cy" values="18;112" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="92" cy="38" r="2.6" fill="#a0c878"><animate attributeName="cy" values="24;112" dur="2.3s" repeatCount="indefinite"/></circle>
+    <path d="M52 24 Q60 24 60 34 Q52 34 52 24 Z" fill="#64aa50" opacity="0.75">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 10,82" dur="3.4s" repeatCount="indefinite"/>
+    </path>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">pasir_jambu</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Kelopak &amp; Daun</text>
+  </g>
+
+  <!-- 3. dust_motes -->
+  <g transform="translate(292, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#ebd7be" stroke-opacity="0.35"/>
+    <circle cx="34" cy="82" r="2.2" fill="#ebd7be"><animate attributeName="cy" values="95;32;95" dur="4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="64" cy="54" r="3" fill="#f5ece5"><animate attributeName="cy" values="88;28;88" dur="5.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.15;0.85;0.15" dur="5.1s" repeatCount="indefinite"/></circle>
+    <circle cx="92" cy="70" r="2" fill="#e0926d"><animate attributeName="cy" values="102;40;102" dur="3.8s" repeatCount="indefinite"/></circle>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">dust_motes</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Partikel Cahaya</text>
+  </g>
+
+  <!-- 4. ice_teh -->
+  <g transform="translate(428, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#7dd3fc" stroke-opacity="0.4"/>
+    <ellipse cx="42" cy="98" rx="4.5" ry="5.8" fill="#bae6fd" fill-opacity="0.5" stroke="#e0f2fe" stroke-width="0.7">
+      <animate attributeName="cy" values="106;26" dur="3.3s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="76" cy="90" rx="5.5" ry="7" fill="#bae6fd" fill-opacity="0.45" stroke="#e0f2fe" stroke-width="0.7">
+      <animate attributeName="cy" values="108;22" dur="4.0s" repeatCount="indefinite"/>
+    </ellipse>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">ice_teh</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Embun Naik</text>
+  </g>
+
+  <!-- 5. sketch_lines -->
+  <g transform="translate(564, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#969089" stroke-opacity="0.45"/>
+    <line x1="22" y1="45" x2="102" y2="30" stroke="#eadecc" stroke-width="1.8" stroke-linecap="round" class="sketch1"/>
+    <line x1="26" y1="74" x2="98" y2="62" stroke="#e0926d" stroke-width="1.8" stroke-linecap="round" class="sketch2"/>
+    <line x1="30" y1="98" x2="90" y2="88" stroke="#969089" stroke-width="1.5" stroke-linecap="round" class="sketch1"/>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">sketch_lines</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Goresan Sketsa</text>
+  </g>
+
+  <!-- 6. love_pop -->
+  <g transform="translate(700, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#ff4b72" stroke-opacity="0.45"/>
+    <g transform="translate(36, 86) scale(0.9)">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff4b72">
+        <animateTransform attributeName="transform" type="translate" values="0,12; -6,-52" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0.1" dur="2.8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g transform="translate(68, 92) scale(0.75)">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff85a2">
+        <animateTransform attributeName="transform" type="translate" values="0,8; 8,-62" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.95;0.15" dur="3.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">love_pop</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Hati Melayang</text>
+  </g>
+
+  <!-- 7. red_fog -->
+  <g transform="translate(836, 48)">
+    <rect width="124" height="162" rx="10" fill="#1c1a17" stroke="#ef4444" stroke-opacity="0.5"/>
+    <circle cx="62" cy="68" r="34" fill="#dc2626" class="redPulse"/>
+    <circle cx="62" cy="68" r="18" fill="#ef4444" opacity="0.55">
+      <animate attributeName="r" values="14;26;14" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#eadecc">red_fog</text>
+    <text x="62" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#969089">Denyut Kabut Merah</text>
+  </g>
+</svg>

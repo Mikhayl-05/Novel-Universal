@@ -11,6 +11,7 @@ import {
   Search,
   Settings,
   Trash2,
+  Upload,
 } from 'lucide-react';
 import type { WorkType } from '../../types/novel';
 import type {
@@ -34,6 +35,7 @@ interface StudioSidebarProps {
   outline: DocumentOutlineItem[];
   onSelectNovel: (novelId: string) => void;
   onOpenNewNovel: () => void;
+  onOpenImportHtml?: () => void;
   onOpenWorkSettings: () => void;
   onSelectChapter: (chapterId: string) => void;
   onNewChapter: () => void;
@@ -53,6 +55,7 @@ export function StudioSidebar({
   outline,
   onSelectNovel,
   onOpenNewNovel,
+  onOpenImportHtml,
   onOpenWorkSettings,
   onSelectChapter,
   onNewChapter,
@@ -116,6 +119,17 @@ export function StudioSidebar({
               onClick={onOpenWorkSettings}
             >
               <Settings size={15} />
+            </button>
+          )}
+          {onOpenImportHtml && (
+            <button
+              type="button"
+              className="studio-icon-btn"
+              title="Impor novel/bab dari file HTML"
+              aria-label="Impor novel atau bab dari file HTML"
+              onClick={onOpenImportHtml}
+            >
+              <Upload size={15} />
             </button>
           )}
           <button

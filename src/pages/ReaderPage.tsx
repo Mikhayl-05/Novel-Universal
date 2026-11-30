@@ -180,10 +180,11 @@ export function ReaderPage() {
     return (
       <div className="reader-state-shell">
         <div className="reader-state-card">
-          <h2>Database Belum Terkonfigurasi</h2>
+          <span className="beranda-state-ornament">✦</span>
+          <h2>Layanan Penerbitan Belum Terhubung</h2>
           <p>
-            Hubungkan Supabase di file <code>.env</code> untuk membuka dan membaca
-            karya yang dipublikasikan.
+            Konfigurasi Supabase belum tersedia di lingkungan ini untuk membaca
+            karya terbit.
           </p>
           <div className="beranda-state-actions">
             <Link to="/" className="beranda-primary-btn">

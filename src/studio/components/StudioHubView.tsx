@@ -12,6 +12,7 @@ import {
   Search,
   Settings,
   Sun,
+  Upload,
   X,
 } from 'lucide-react';
 import type { WorkType } from '../../types/novel';
@@ -35,6 +36,7 @@ interface StudioHubViewProps {
   onToggleTheme: () => void;
   onSignOut: () => void;
   onOpenNewWork: () => void;
+  onOpenImportHtml: () => void;
   onOpenWork: (work: StudioNovelSummary) => void;
   onOpenWorkSettings: (work: StudioNovelSummary) => void;
 }
@@ -71,6 +73,7 @@ export function StudioHubView({
   onToggleTheme,
   onSignOut,
   onOpenNewWork,
+  onOpenImportHtml,
   onOpenWork,
   onOpenWorkSettings,
 }: StudioHubViewProps) {
@@ -173,6 +176,15 @@ export function StudioHubView({
             <span className="studio-hide-xs">
               {studioTheme === 'dark' ? 'Terang' : 'Gelap'}
             </span>
+          </button>
+
+          <button
+            type="button"
+            className="studio-btn studio-btn-secondary studio-btn-sm"
+            onClick={onOpenImportHtml}
+          >
+            <Upload size={14} />
+            <span className="studio-hide-xs">Impor HTML</span>
           </button>
 
           <button
@@ -402,14 +414,24 @@ export function StudioHubView({
                 Mulai tulisan pertama Anda—bisa berupa Novel berseri, Cerpen utuh,
                 atau Notes catatan pribadi.
               </p>
-              <button
-                type="button"
-                className="studio-btn studio-btn-primary"
-                onClick={onOpenNewWork}
-              >
-                <FolderPlus size={15} />
-                <span>Buat Karya Pertama</span>
-              </button>
+              <div className="studio-ins-btn-row" style={{ justifyContent: 'center' }}>
+                <button
+                  type="button"
+                  className="studio-btn studio-btn-primary"
+                  onClick={onOpenNewWork}
+                >
+                  <FolderPlus size={15} />
+                  <span>Buat Karya Pertama</span>
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn studio-btn-secondary"
+                  onClick={onOpenImportHtml}
+                >
+                  <Upload size={15} />
+                  <span>Impor dari HTML</span>
+                </button>
+              </div>
             </div>
           ) : filteredWorks.length === 0 ? (
             <div className="studio-hub-empty">
